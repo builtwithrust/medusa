@@ -1,6 +1,6 @@
 # Medusa: instructions for coding agents
 
-A CCTV monitoring app for Dahua NVRs, for Windows 10 and 11, written in Rust: live cameras and recordings, with playback that doesn't lag. **Nothing is built yet.** The design is in [cctv-monitoring.md](cctv-monitoring.md) and the plan in [implementation-plan.md](implementation-plan.md); read both before any work.
+A CCTV monitoring app for Dahua NVRs, for Windows 10 and 11, written in Rust: live cameras and recordings, with playback that doesn't lag. The design is in [cctv-monitoring.md](cctv-monitoring.md) and the plan in [implementation-plan.md](implementation-plan.md); read both before any work.
 
 **This repo stands alone.** This file holds all the rules for it. Rules, boards, scripts and names of any other project
 on the same computer don't apply here, and nothing here applies to them.
@@ -43,7 +43,7 @@ Medusa is its own work (owner, 2026-12-30).
 - Never force-push, and never move a tag.
 - Commit messages and pull requests have no `Co-Authored-By` or "generated with" lines.
 - Every change adds or updates unit tests, and they pass before it reaches `main`. A bug fix starts with a failing test.
-- There is no release yet, and no workflow. Both come with the plan (tasks 0.1 and 8.1). Never make a release or a tag by hand.
+- `.github/workflows/build.yml` tests every push and pull request. There is no release yet; the plan's task 8.1 adds it. Never make a release or a tag by hand.
 
 ## Rules for the program
 
@@ -59,9 +59,25 @@ The plan's "Global constraints" hold for every change. The ones that protect som
 
 ## Layout
 
-Today the repo holds only documents. The plan's "Folder layout" says where the code goes.
-
 | Path | What |
 | --- | --- |
-| `cctv-monitoring.md` | The design: why, what the first version does, the targets, the choices, what is known about Dahua NVRs |
-| `implementation-plan.md` | The plan: milestones, tasks, the tests each task must pass |
+| `cctv-monitoring.md` | The design |
+| `implementation-plan.md` | The plan |
+| `crates/medusa-media` | Shared types, later live RTSP |
+| `crates/medusa-dahua` | The NVR: API, search, downloads |
+| `crates/medusa-cache` | The buffer and the fetcher |
+| `crates/medusa-player` | The clock, jumps, decoding |
+| `crates/medusa-render` | Direct3D 11 |
+| `crates/medusa-app` | The window, `medusa.exe` |
+| `crates/medusa-testkit` | Fake NVR and made-up video, for tests |
+| `crates/medusa-update` | Release signature check, later |
+| `tools/probe` | Measures an NVR |
+| `tools/bench` | Checks the targets of the design |
+
+## Build and test
+
+```powershell
+cargo test --workspace
+cargo clippy --workspace -- -D warnings
+cargo run -p medusa-app
+```
