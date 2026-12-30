@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/medusa-media",
+    "crates/medusa-dahua",
+    "crates/medusa-cache",
+    "crates/medusa-player",
+    "crates/medusa-render",
+    "crates/medusa-app",
+    "crates/medusa-update",
+    "crates/medusa-testkit",
+    "tools/probe",
+    "tools/bench",
+]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.85"
+publish = false
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
