@@ -1,5 +1,9 @@
 //! Talks to a Dahua NVR. Read-only.
 
+mod digest;
+
+pub use digest::{authorization, parse_challenge, Challenge};
+
 #[cfg(test)]
 mod tests {
     #[test]
